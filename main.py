@@ -30,7 +30,7 @@ def borrow_items():
             time_borrowed = input("Input time when you borrow the item: ")
             duration = input("Input duration borrowed: ")
             borrowing_state[index]+=num_borrowed
-            records.append([items_want_to_borrow, name, time_borrowed, duration])
+            records.append([items_want_to_borrow, name, time_borrowed, duration, num_borrowed])
             print("Borrowed items are succesfully recorded!")
 
 def return_item():
