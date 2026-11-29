@@ -34,7 +34,20 @@ def borrow_items():
             print("Borrowed items are succesfully recorded!")
 
 def return_item():
-    pass
+    if len(records) == 0:
+        print('No items are currently borrowed.\n')
+        return
+    item_to_return = input("Input item to return")
+    name = input("Input name to return")
+
+    for i in len(records):
+        if records[i][0] == item_to_return and records[i][1] == name:
+            index = search_item_index(item_to_return)
+            borrowing_state[index] -= records[i][4]
+            print(f'Successfully returned {records[i][4]} of {item_to_return} from {name}.\n')
+            records[i].pop()
+            return
+        print("Records not found!\n")
 
 def check_schedule():
     print("Lab Stock\n")
