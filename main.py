@@ -31,12 +31,23 @@ def borrow_items():
             duration = input("Input duration borrowed: ")
             borrowing_state[index]+=num_borrowed
             records.append([items_want_to_borrow, name, time_borrowed, duration])
+            print("Borrowed items are succesfully recorded!")
 
 def return_item():
     pass
 
 def check_schedule():
-    pass
+    print("Lab Stock\n")
+    for i in range(len(items)):
+        available = initial_state[i] - borrowing_state[i]
+        print(f"Item {items[i]}: {available} available / {initial_state[i]} total")
+    print("Schedule\n")
+    if len(records) == 0:
+        print('No active borrowing.')
+    else:
+        for r in records:
+            print(f"Item: {r[0]} | Qty: {r[4]} | Name: {r[1]} | Time: {r[2]} | Duration: {r[3]}")
+    print('--------------------------\n')
 
 x = 1
 while(x):
