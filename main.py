@@ -13,25 +13,35 @@ def search_item_index(item):
 def borrow_items():
     index = -1
     while(index < 0):
-        print(f"which item u want to borrow {items}")
-        items_want_to_borrow = input("input items: ")
+        print(f"Which item do yout want to borrow {items}")
+        items_want_to_borrow = input("Input items: ")
+        name = input("Input Your Name: ")
+        time_borrowed = input("Input time when you borrow the item: ")
+        duration = input("Input duration borrowed: ")
         index = search_item_index(items_want_to_borrow)
         if(index < 0):
-            print("Item is not found or already borrowed")
+            print("Item is not found")
         if(initial_state[index] - borrowing_state[index] == 0):
-            index = -1
             print("Item is already borrowed")
         else:
             borrowing_state[index]+=1
 
+def return_item():
+    pass
 
-
+def check_schedule():
+    pass
 
 x = 1
 while(x):
+    print(f"List items in the lab: {items}")
+    print(f"1. Borrow Item\n2. Return Item\n3. Check Schedule\n0. Exit")
     x = int(input("Input options: "))
     if(x == 1):
         borrow_items()
-        
+    elif(x == 2):
+        return_item()
+    elif(x == 3):
+        check_schedule()
 
 
