@@ -19,8 +19,10 @@ def borrow_items():
         index = search_item_index(items_want_to_borrow)
         if(index < 0):
             print("Item is not found")
+            return
         if(initial_state[index] - borrowing_state[index] <= 0):
             print("Item is out of stock")
+            return
         else:
             num_borrowed = int(input("How many your bowworing: "))
             if initial_state[index] - borrowing_state[index] - num_borrowed < 0:
@@ -37,17 +39,17 @@ def return_item():
     if len(records) == 0:
         print('No items are currently borrowed.\n')
         return
-    item_to_return = input("Input item to return")
-    name = input("Input name to return")
+    item_to_return = input("Input item to return: ")
+    name = input("Input name to return: ")
 
     for i in range(len(records)):
         if records[i][0] == item_to_return and records[i][1] == name:
             index = search_item_index(item_to_return)
             borrowing_state[index] -= records[i][4]
             print(f'Successfully returned {records[i][4]} of {item_to_return} from {name}.\n')
-            records[i].pop()
+            records.pop(i)
             return
-        print("Records not found!\n")
+    print("Records not found!\n")
 
 def check_schedule():
     print("Lab Stock\n")
@@ -58,6 +60,7 @@ def check_schedule():
     if len(records) == 0:
         print('No active borrowing.')
     else:
+        print(records)
         for r in records:
             print(f"Item: {r[0]} | Qty: {r[4]} | Name: {r[1]} | Time: {r[2]} | Duration: {r[3]}")
     print('--------------------------\n')
