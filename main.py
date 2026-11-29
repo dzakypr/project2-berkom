@@ -40,7 +40,7 @@ def return_item():
     item_to_return = input("Input item to return")
     name = input("Input name to return")
 
-    for i in len(records):
+    for i in len(range(records)):
         if records[i][0] == item_to_return and records[i][1] == name:
             index = search_item_index(item_to_return)
             borrowing_state[index] -= records[i][4]
