@@ -1,6 +1,7 @@
 items = ['a','b','c','d']
 initial_state = [2,1,1,1]
 borrowing_state = [0,0,0,0]
+records = []
 
 def search_item_index(item):
     x = 0
@@ -15,16 +16,21 @@ def borrow_items():
     while(index < 0):
         print(f"Which item do yout want to borrow {items}")
         items_want_to_borrow = input("Input items: ")
-        name = input("Input Your Name: ")
-        time_borrowed = input("Input time when you borrow the item: ")
-        duration = input("Input duration borrowed: ")
         index = search_item_index(items_want_to_borrow)
         if(index < 0):
             print("Item is not found")
-        if(initial_state[index] - borrowing_state[index] == 0):
-            print("Item is already borrowed")
+        if(initial_state[index] - borrowing_state[index] <= 0):
+            print("Item is out of stock")
         else:
-            borrowing_state[index]+=1
+            num_borrowed = int(input("How many your bowworing: "))
+            if initial_state[index] - borrowing_state[index] - num_borrowed < 0:
+                print("The intended number of borrowed item are not suffiecient")
+                return
+            name = input("Input Your Name: ")
+            time_borrowed = input("Input time when you borrow the item: ")
+            duration = input("Input duration borrowed: ")
+            borrowing_state[index]+=num_borrowed
+            records.append([items_want_to_borrow, name, time_borrowed, duration])
 
 def return_item():
     pass
